@@ -2304,5 +2304,22 @@
       }
     });
   </script>
+
+  <!-- AUTO-UPDATE: reload otomatis bila index.html di-generate ulang oleh pipeline -->
+  <script>
+    (function () {
+      let lastMod = null;
+      async function cekPembaruan() {
+        try {
+          const res = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' });
+          const lm = res.headers.get('Last-Modified');
+          if (lastMod && lm && lm !== lastMod) location.reload();
+          lastMod = lm || lastMod;
+        } catch (e) { /* server tidak terjangkau, coba lagi nanti */ }
+      }
+      cekPembaruan();
+      setInterval(cekPembaruan, 5 * 60 * 1000);
+    })();
+  </script>
 </body>
 </html>
