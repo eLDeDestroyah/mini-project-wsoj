@@ -30,7 +30,7 @@ selesai() {
         ps -u "$(id -un)" -o pid,%cpu,%mem,rss,etime,cmd --sort=-%cpu | head -6
     } >> "$RESOURCE_LOG"
     status "$hasil" "$ket (durasi ${durasi}s)"
-    jalankan 05_dashboard.sh || log WARN "Dashboard gagal diperbarui"
+    jalankan dashboard.sh || log WARN "Dashboard gagal diperbarui"
     log INFO "===== Pipeline selesai: $hasil ====="
 }
 
