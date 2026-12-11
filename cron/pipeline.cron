@@ -1,0 +1,7 @@
+# Crontab user pipeline - jalankan pipeline setiap jam, menit ke-0.
+# Pasang: sudo -u pipeline crontab -e   lalu tempel baris di bawah.
+# (crontab <file> akan MENIMPA seluruh crontab yang sudah ada)
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+
+*/5 * * * * /home/el/code/project/wsoj/run_pipeline.sh >> /home/el/code/project/wsoj/logs/cron.log 2>&1

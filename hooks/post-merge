@@ -1,0 +1,16 @@
+#!/bin/bash
+# =====================================================================
+# post-merge - Jalankan ulang pipeline setiap kali branch main
+#              diperbarui lewat git merge / git pull.
+# Aktifkan: git config core.hooksPath hooks
+# =====================================================================
+
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+[[ "$BRANCH" == "main" ]] || exit 0
+
+REPO=$(git rev-parse --show-toplevel)
+mkdir -p "$REPO/logs"
+echo "$(date '+%F %T') [HOOK] main diperbarui ($(git rev-parse --short HEAD)), pipeline dijalankan ulang" >> "$REPO/logs/pipeline.log"
+
+# Background supaya git merge tidak menunggu pipeline selesai
+nohup "$REPO/run_pipeline.sh" >> "$REPO/logs/hook.log" 2>&1 &
